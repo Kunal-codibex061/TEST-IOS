@@ -1,0 +1,18 @@
+import Joi from 'joi';
+
+export const requestOtpSchema = Joi.object({
+  email: Joi.string().email().required()
+});
+
+export const verifyOtpSchema = Joi.object({
+  email: Joi.string().email().required(),
+  otp: Joi.string().pattern(/^\d{6}$/).required()
+});
+
+export const refreshSchema = Joi.object({
+  refreshToken: Joi.string().optional()
+});
+
+export const logoutSchema = Joi.object({
+  refreshToken: Joi.string().optional()
+});

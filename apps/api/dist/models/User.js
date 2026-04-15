@@ -1,0 +1,20 @@
+import mongoose, { Schema } from 'mongoose';
+const userSchema = new Schema({
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
+    role: {
+        type: String,
+        enum: ['USER', 'ADMIN'],
+        default: 'USER'
+    },
+    tokenVersion: {
+        type: Number,
+        default: 0
+    }
+}, { timestamps: true });
+export const UserModel = mongoose.model('User', userSchema);
